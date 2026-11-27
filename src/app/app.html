@@ -1,0 +1,20 @@
+<app-header></app-header>
+
+@if (!conectado()) {
+
+  <div class="aviso-offline">
+
+    ⚠ Sin conexión a Internet.
+    Estás consultando la información disponible en caché.
+
+  </div>
+
+}
+
+<main>
+
+  <app-personajes></app-personajes>
+
+</main>
+
+<app-footer></app-footer>

@@ -6,7 +6,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "dragon-ball": {
+    "DragonBall": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -44,6 +44,7 @@
         "build": {
           "builder": "@angular/build:application",
           "options": {
+            "outputPath": "dist/DragonBall",
             "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
             "assets": [
@@ -70,7 +71,8 @@
                   "maximumError": "8kB"
                 }
               ],
-              "outputHashing": "all"
+              "outputHashing": "all",
+              "serviceWorker": "ngsw-config.json"
             },
             "development": {
               "optimization": false,
@@ -84,10 +86,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "dragon-ball:build:production"
+              "buildTarget": "DragonBall:build:production"
             },
             "development": {
-              "buildTarget": "dragon-ball:build:development"
+              "buildTarget": "DragonBall:build:development"
             }
           },
           "defaultConfiguration": "development"

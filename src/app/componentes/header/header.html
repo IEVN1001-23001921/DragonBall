@@ -1,0 +1,101 @@
+<header class="encabezado">
+
+  <nav class="barra-navegacion">
+
+    <a class="marca" href="#inicio">
+
+      <div class="esfera-dragon">
+        <span>★ ★</span>
+        <span>★ ★</span>
+      </div>
+
+      <div class="nombre-marca">
+        DRAGON <span>BALL</span>
+      </div>
+
+    </a>
+
+    <div class="navegacion">
+
+      <a href="#inicio">Inicio</a>
+
+      <a href="#personajes">Personajes</a>
+
+      <a
+        href="https://web.dragonball-api.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        API ↗
+      </a>
+
+    </div>
+
+  </nav>
+
+  <section class="hero" id="inicio">
+
+    <div class="hero-contenido">
+
+      <span class="hero-etiqueta">
+        EL UNIVERSO DE LOS GUERREROS Z
+      </span>
+
+      <h1>
+        Descubre tu <span>poder.</span>
+      </h1>
+
+      <p>
+        Explora el universo de Dragon Ball, conoce a sus
+        personajes, descubre sus habilidades y revive
+        sus increíbles historias.
+      </p>
+
+      <div class="hero-acciones">
+
+        <a
+          href="#personajes"
+          class="boton-explorar"
+        >
+          Explorar personajes ↓
+        </a>
+
+        <button
+          type="button"
+          class="boton-instalar"
+          (click)="instalarPWA()"
+        >
+          ↓ Instalar aplicación
+        </button>
+
+      </div>
+
+      @if (mensajeInstalacion()) {
+
+        <div class="aviso-instalacion" role="status">
+
+          <span>
+            {{ mensajeInstalacion() }}
+          </span>
+
+          <button
+            type="button"
+            aria-label="Cerrar mensaje"
+            (click)="cerrarMensaje()"
+          >
+            ×
+          </button>
+
+        </div>
+
+      }
+
+    </div>
+
+    <div class="hero-decoracion">
+      Z
+    </div>
+
+  </section>
+
+</header>

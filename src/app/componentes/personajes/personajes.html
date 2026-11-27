@@ -1,0 +1,71 @@
+<section class="seccion-personajes" id="personajes">
+  <h2 class="titulo">
+    Conoce a los personajes
+  </h2>
+
+  <p class="subtitulo">
+    Explora sus características, poderes e historias.
+  </p>
+
+  @if (cargando()) {
+
+    <p class="mensaje">
+      Cargando personajes...
+    </p>
+
+  } @else if (error()) {
+
+    <p class="mensaje">
+      {{ error() }}
+    </p>
+
+    <button
+      (click)="cargarPersonajes(paginaActual())"
+    >
+      Volver a intentar
+    </button>
+
+  } @else {
+
+    <div class="contenedor-personajes">
+
+      @for (personaje of personajes(); track personaje.id) {
+
+        <app-personaje-card
+          [personaje]="personaje"
+        ></app-personaje-card>
+
+      } @empty {
+
+        <p>No hay personajes disponibles.</p>
+
+      }
+
+    </div>
+
+    <div class="paginacion">
+
+      <button
+        (click)="paginaAnterior()"
+        [disabled]="paginaActual() === 1"
+      >
+        Anterior
+      </button>
+
+      <span>
+        Página {{ paginaActual() }}
+        de {{ totalPaginas() }}
+      </span>
+
+      <button
+        (click)="paginaSiguiente()"
+        [disabled]="paginaActual() >= totalPaginas()"
+      >
+        Siguiente
+      </button>
+
+    </div>
+
+  }
+
+</section>

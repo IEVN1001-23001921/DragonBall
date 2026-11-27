@@ -1,0 +1,177 @@
+<!-- TARJETA DEL PERSONAJE -->
+
+<article class="tarjeta">
+
+  <div class="contenedor-imagen">
+
+    <span class="numero-personaje">
+      #{{ personaje.id }}
+    </span>
+
+    <div class="circulo-decorativo"></div>
+
+    <img
+      [src]="personaje.image"
+      [alt]="personaje.name"
+      loading="lazy"
+    >
+
+  </div>
+
+  <div class="informacion">
+
+    <h2>{{ personaje.name }}</h2>
+
+    <div class="etiquetas">
+
+      <span class="etiqueta-raza">
+        {{ personaje.race }}
+      </span>
+
+      <span class="etiqueta-genero">
+        {{ personaje.gender }}
+      </span>
+
+    </div>
+
+    <div class="datos">
+
+      <div class="dato">
+        <span>Ki base</span>
+        <strong>{{ personaje.ki }}</strong>
+      </div>
+
+      <div class="dato">
+        <span>Ki máximo</span>
+        <strong>{{ personaje.maxKi }}</strong>
+      </div>
+
+      <div class="dato">
+        <span>Afiliación</span>
+        <strong>{{ personaje.affiliation }}</strong>
+      </div>
+
+    </div>
+
+    <button
+      class="boton-personaje"
+      (click)="abrirModal(modal)"
+    >
+      Ver personaje
+      <span>↗</span>
+    </button>
+
+  </div>
+
+</article>
+
+
+<!-- MODAL DEL PERSONAJE -->
+
+<dialog
+  #modal
+  class="modal-personaje"
+  [attr.aria-label]="'Información de ' + personaje.name"
+  (click)="cerrarFuera($event, modal)"
+>
+
+  <div class="modal-contenido">
+
+    <div class="modal-encabezado">
+
+      <span>EXPEDIENTE DEL GUERRERO</span>
+
+      <button
+        class="boton-cerrar"
+        aria-label="Cerrar modal"
+        (click)="cerrarModal(modal)"
+      >
+        &times;
+      </button>
+
+    </div>
+
+    <div class="modal-cuerpo">
+
+      <!-- IMAGEN DEL PERSONAJE -->
+
+      <div class="modal-imagen">
+
+        <div class="circulo-decorativo"></div>
+
+        <img
+          [src]="personaje.image"
+          [alt]="personaje.name"
+          loading="lazy"
+        >
+
+      </div>
+
+      <!-- INFORMACIÓN DEL PERSONAJE -->
+
+      <div class="modal-informacion">
+
+        <span class="modal-identificador">
+          PERSONAJE #{{ personaje.id }}
+        </span>
+
+        <h2>{{ personaje.name }}</h2>
+
+        <div class="etiquetas">
+
+          <span class="etiqueta-raza">
+            {{ personaje.race }}
+          </span>
+
+          <span class="etiqueta-genero">
+            {{ personaje.gender }}
+          </span>
+
+        </div>
+
+        <div class="modal-estadisticas">
+
+          <div class="estadistica">
+            <span>Ki base</span>
+            <strong>{{ personaje.ki }}</strong>
+          </div>
+
+          <div class="estadistica">
+            <span>Ki máximo</span>
+            <strong>{{ personaje.maxKi }}</strong>
+          </div>
+
+          <div class="estadistica">
+            <span>Afiliación</span>
+            <strong>{{ personaje.affiliation }}</strong>
+          </div>
+
+          <div class="estadistica">
+            <span>Raza</span>
+            <strong>{{ personaje.race }}</strong>
+          </div>
+
+        </div>
+
+        <h3>Historia del personaje</h3>
+
+        <div class="modal-descripcion">
+
+          <p>{{ personaje.description }}</p>
+
+        </div>
+
+        <button
+          class="boton-personaje"
+          (click)="cerrarModal(modal)"
+        >
+          Cerrar descripción
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</dialog>
